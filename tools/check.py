@@ -107,6 +107,9 @@ def check_text(r, code, where, errors):
     d, n = r.get("description", ""), r.get("notes", "")
     if "\n" in d or "\n" in n:
         errors.append(f"{where}: description and notes are one line")
+    if n.strip().lower().startswith("obsolete") and not re.match(r"Obsolete: \S.{7,}", n.strip()):
+        errors.append(f"{where}: an obsolete part says why: 'Obsolete: <reason>' (a bad part, no longer sold, "
+                      "supplier not approved, replaced by <PN>)")
     if code in FASTENER_PREFIXES and d:
         segs = d.split(", ")
         if len(segs) < 3 or not THREAD_RE.fullmatch(segs[1]) or not MATERIAL_RE.search(segs[-1]):
