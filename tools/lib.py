@@ -1,4 +1,4 @@
-"""Shared helpers for minimal-qms-locker-room tools. Standard library only.
+"""Shared helpers for minimal-qms-parts-library tools. Standard library only.
 
 Part numbers (minimalQMS SOP-002):
   OTS part         CCC-NNNN     CCC = prefix code (categories.csv)    kept in parts/CCC.csv
@@ -24,10 +24,10 @@ def _private_root():
     if os.environ.get("OTS_LIBRARY_PRIVATE"):
         return os.environ["OTS_LIBRARY_PRIVATE"]
     beside = os.path.dirname(ROOT)
-    for name in ("minimal-qms-locker-room-private", "minimal-qms-ots-library-private"):
+    for name in ("minimal-qms-parts-library-private", "minimal-qms-locker-room-private", "minimal-qms-ots-library-private"):
         if os.path.isdir(os.path.join(beside, name)):
             return os.path.join(beside, name)
-    return os.path.join(beside, "minimal-qms-locker-room-private")
+    return os.path.join(beside, "minimal-qms-parts-library-private")
 
 
 PRIVATE_ROOT = _private_root()
